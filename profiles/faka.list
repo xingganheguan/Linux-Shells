@@ -1,0 +1,6 @@
+base_setup
+docker_setup
+postgres_setup
+caddy_setup
+php_setup
+mariadb_setup
