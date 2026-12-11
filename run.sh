@@ -9,7 +9,9 @@ PROFILE_FILE="$SCRIPT_DIR/profiles/${PROFILE}.list"
 
 [[ -f "$PROFILE_FILE" ]] || die "套餐不存在: $PROFILE_FILE（可用: $(ls "$SCRIPT_DIR/profiles" 2>/dev/null | sed 's/\.list$//' | tr '\n' ' ')）"
 
-mapfile -t SELECTED < <(grep -vE '^\s*(#|$)' "$PROFILE_FILE")
+mapfile -t SELECTED < <(sed -e 's/\r$//' "$PROFILE_FILE" | grep -vE '^[[:space:]]*(#|$)')
+
+[[ ${#SELECTED[@]} -gt 0 ]] || die "套餐 $PROFILE 的清单为空: $PROFILE_FILE"
 
 step "使用套餐: $PROFILE"
 log "将执行模块: ${SELECTED[*]}"
