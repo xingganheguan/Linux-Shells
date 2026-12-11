@@ -24,7 +24,9 @@ step() {
   local line="===== $* ====="
   echo -e "$line"
   echo "$line" >> "$ALL_LOG"
-  [[ -n "$CURRENT_LOG" ]] && echo "$line" >> "$CURRENT_LOG"
+  if [[ -n "$CURRENT_LOG" ]]; then
+    echo "$line" >> "$CURRENT_LOG"
+  fi
 }
 
 die() {
