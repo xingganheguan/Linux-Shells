@@ -20,13 +20,14 @@ base_setup() {
     libgbm1 libasound2 python3 python3-pip snapd pwgen
 
   # 3. 解除 pip 限制
-  if [[ -f /usr/lib/python3.13/EXTERNALLY-MANAGED ]]; then
-    run $SUDO mv /usr/lib/python3.13/EXTERNALLY-MANAGED /usr/lib/python3.13/EXTERNALLY-MANAGED.old
-  else
-    log "EXTERNALLY-MANAGED 已不存在，跳过"
-  fi
+  # if [[ -f /usr/lib/python3.13/EXTERNALLY-MANAGED ]]; then
+  # run $SUDO mv /usr/lib/python3.13/EXTERNALLY-MANAGED /usr/lib/python3.13/EXTERNALLY-MANAGED.old
+  # else
+  # log "EXTERNALLY-MANAGED 已不存在，跳过"
+  # fi
 
-  run pip install arrow lxml openpyxl numpy pandas jinja2 requests DrissionPage zhconv beautifulsoup4 cn-sort pyyaml
+  # 用debian自带的python3 需要这一句
+  # run pip install arrow lxml openpyxl numpy pandas jinja2 requests DrissionPage zhconv beautifulsoup4 cn-sort pyyaml
 
   # 4. 统一密码（12 位，已存在则复用）
   step "生成统一数据库密码"
@@ -45,7 +46,19 @@ base_setup() {
   log "统一密码已就绪（长度 ${#DB_PASSWORD}）"
   log "凭据文件: $CRED_FILE （权限 600）"
 
-  # 5. rsync daemon 服务
+  # 5. 检查并安装 cron
+  step "检查 cron"
+  if ! command -v cron >/dev/null 2>&1; then
+    log "cron 未安装，开始安装"
+    run $SUDO apt update
+    run $SUDO apt install -y cron
+  else
+    log "cron 已安装，跳过"
+  fi
+  run $SUDO systemctl enable --now cron
+  run $SUDO systemctl is-active cron
+
+  # 6. rsync daemon 服务
   step "配置 rsync.service"
   run $SUDO tee /etc/systemd/system/rsync.service >/dev/null <<'EOF'
 [Unit]
