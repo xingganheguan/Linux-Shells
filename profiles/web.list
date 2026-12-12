@@ -1,5 +1,5 @@
 base_setup
+python_setup
 caddy_setup
 php_setup
 xvfb_setup
-chrome_setup
