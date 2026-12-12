@@ -14,7 +14,7 @@ base_setup() {
   # 2. 更新 + 依赖（rsync 在此安装，后面的 rsync.service 依赖它）
   run $SUDO apt update
   run $SUDO apt upgrade -y
-  run $SUDO apt install -y wget curl screen sudo rsync p7zip-full htop \
+  run $SUDO apt install -y wget curl screen sudo rsync p7zip-full htop chromium \
     libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
     libxss1 libxcomposite1 libxdamage1 libxrandr2 \
     libgbm1 libasound2 python3 python3-pip snapd pwgen
