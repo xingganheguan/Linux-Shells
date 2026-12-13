@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# 模块：安装 Caddy 2（官方 Cloudsmith APT 源）
+# 依赖：无
+# 注意：
+#   - GPG key 和源列表通过管道写入，已用 bash -c 包裹以便日志记录
+#   - chmod o+r 两条是官方文档要求，供 caddy 非 root 读取
 set -euo pipefail
 
 caddy_setup() {
