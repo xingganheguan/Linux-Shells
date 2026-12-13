@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# 模块：通用基础配置
+# 依赖：无
+# 注意：
+#   - 生成统一数据库密码写入 /etc/setup-credentials.env（600），已存在则复用
+#   - 配置 rsync.service；rsync 二进制在前面的 apt install 中安装，顺序不可调换
 set -euo pipefail
 
 base_setup() {
