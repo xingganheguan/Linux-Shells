@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# 模块：安装 PHP 8.6（Sury 源）+ Composer
+# 依赖：无
+# 注意：
+#   - Sury 官方已改用 keyring .deb 方式，不再用旧的 apt.gpg
+#   - signed-by 路径为 /usr/share/keyrings/debsuryorg-archive-keyring.gpg
+#   - cgi.fix_pathinfo 修改针对 /etc/php/8.6/fpm/php.ini
 set -euo pipefail
 
 php_setup() {
