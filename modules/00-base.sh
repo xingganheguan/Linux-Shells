@@ -51,7 +51,7 @@ base_setup() {
   log "统一密码已就绪（长度 ${#DB_PASSWORD}）"
   log "凭据文件: $CRED_FILE （权限 600）"
 
-  # 5. 检查并安装 cron
+  # 4.1 检查并安装 cron
   step "检查 cron"
   if ! command -v cron >/dev/null 2>&1; then
     log "cron 未安装，开始安装"
@@ -63,8 +63,24 @@ base_setup() {
   run $SUDO systemctl enable --now cron
   run $SUDO systemctl is-active cron
 
-  # 6. rsync daemon 服务
+  # 5. rsync daemon 服务
   step "配置 rsync.service"
+
+  # 5.1 确保 /etc/rsyncd.conf 存在（rsync daemon 启动的前提）
+  if [[ ! -f /etc/rsyncd.conf ]]; then
+    run $SUDO tee /etc/rsyncd.conf >/dev/null <<'EOF'
+uid = root
+gid = root
+use chroot = yes
+pid file = /run/rsyncd.pid
+log file = /var/log/rsyncd.log
+EOF
+    log "已创建 /etc/rsyncd.conf（最小配置，无共享模块）"
+  else
+    log "/etc/rsyncd.conf 已存在，跳过创建"
+  fi
+
+  # 5.2 systemd 服务文件
   run $SUDO tee /etc/systemd/system/rsync.service >/dev/null <<'EOF'
 [Unit]
 Description=Rsync Daemon
@@ -81,9 +97,17 @@ RestartSec=5
 WantedBy=multi-user.target
 EOF
 
+  # 5.3 启用并重启
+  run $SUDO systemctl daemon-reload
   run $SUDO systemctl enable rsync.service
   run $SUDO systemctl restart rsync.service
-  run $SUDO systemctl is-active rsync.service
+
+  # 5.4 状态检查：仅记录，不中断脚本
+  if $SUDO systemctl is-active --quiet rsync.service; then
+    log "rsync.service 运行中"
+  else
+    log "警告: rsync.service 未处于 active 状态，请检查 journalctl -u rsync.service"
+  fi
 
   log "基础配置完成"
 }
