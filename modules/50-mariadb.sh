@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 # 模块：Docker 方式安装 MariaDB 12.3
+# 依赖：00-base（DB_PASSWORD）、10-docker
+# 注意：
+#   - root 密码通过 MARIADB_ROOT_PASSWORD 首次初始化设定
+#   - 数据卷 mariadb_data，容器内 /var/lib/mysql
+#   - 镜像 tag 不可用时改用 mariadb:lts
 set -euo pipefail
 
 MARIADB_NAME="mariadb"
