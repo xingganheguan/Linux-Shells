@@ -1,4 +1,5 @@
 base_setup
+golang_setup
 docker_setup
 postgres_setup
 caddy_setup
