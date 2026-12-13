@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# 模块：Docker 方式安装 PostgreSQL 19
+# 依赖：00-base（DB_PASSWORD）、10-docker
+# 注意：
+#   - 数据卷 pg19_data，容器内挂载点 /var/lib/postgresql（PG18+ 的 VOLUME）
+#   - 数据实际位于卷内 /19/docker
+#   - 容器已存在时 die，不自动删除
 set -euo pipefail
 
 PG_NAME="pg19"
