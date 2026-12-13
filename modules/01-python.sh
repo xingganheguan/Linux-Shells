@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
-# 模块：从源码编译安装 Python（基础组件）
+# 模块：源码编译安装 Python（基础组件）
+# 依赖：无
+# 注意：
+#   - libssl-dev 必须在编译前安装，否则 pip 无 ssl 模块、无法联网
+#   - 用 make altinstall，不覆盖系统 /usr/bin/python3
+#   - 软链接 /usr/bin/python3.15 和 /usr/bin/pip3.15，供 cron 最小 PATH 使用
+#   - --enable-optimizations 编译较慢，VPS 上耗时明显
 set -euo pipefail
 
 # ===== 版本变量，随时可改 =====
