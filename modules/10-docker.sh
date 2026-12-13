@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# 模块：安装 Docker + daemon.json 配置
+# 依赖：无
+# 注意：
+#   - get.docker.com 脚本在 Debian 13 有已知失败概率，失败时回退官方仓库
+#   - daemon.json 的 fixed-cidr-v6 使用标准 ULA fd00:dead:beef::/64
+#   - userland-proxy=false 时 IPv6 连通依赖容器自身地址
 set -euo pipefail
 
 docker_setup() {
