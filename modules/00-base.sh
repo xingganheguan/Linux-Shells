@@ -25,11 +25,11 @@ base_setup() {
     libgbm1 libasound2 python3 python3-pip snapd pwgen
 
   # 3. 解除 pip 限制
-  # if [[ -f /usr/lib/python3.13/EXTERNALLY-MANAGED ]]; then
-  # run $SUDO mv /usr/lib/python3.13/EXTERNALLY-MANAGED /usr/lib/python3.13/EXTERNALLY-MANAGED.old
-  # else
-  # log "EXTERNALLY-MANAGED 已不存在，跳过"
-  # fi
+  if [[ -f /usr/lib/python3.13/EXTERNALLY-MANAGED ]]; then
+    run $SUDO mv /usr/lib/python3.13/EXTERNALLY-MANAGED /usr/lib/python3.13/EXTERNALLY-MANAGED.old
+  else
+    log "EXTERNALLY-MANAGED 已不存在，跳过"
+  fi
 
   # 用debian自带的python3 需要这一句
   # run pip install arrow lxml openpyxl numpy pandas jinja2 requests DrissionPage zhconv beautifulsoup4 cn-sort pyyaml
