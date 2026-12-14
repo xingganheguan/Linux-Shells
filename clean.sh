@@ -25,11 +25,11 @@ else
 fi
 
 # 3. 删凭据文件
-if [[ -f "$CRED_FILE" ]]; then
-  rm -f "$CRED_FILE"
-  echo "已删除凭据文件: $CRED_FILE"
-else
-  echo "凭据文件不存在，跳过: $CRED_FILE"
-fi
+# if [[ -f "$CRED_FILE" ]]; then
+#   rm -f "$CRED_FILE"
+#   echo "已删除凭据文件: $CRED_FILE"
+# else
+#  echo "凭据文件不存在，跳过: $CRED_FILE"
+# fi
 
 echo "清理完成"
