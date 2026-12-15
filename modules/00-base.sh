@@ -33,6 +33,7 @@ base_setup() {
 
   # 用debian自带的python3 需要这一句
   # run pip install arrow lxml openpyxl numpy pandas jinja2 requests DrissionPage zhconv beautifulsoup4 cn-sort pyyaml
+  pip install pyyaml
 
   # 4. 统一密码（12 位，已存在则复用）
   step "生成统一数据库密码"
