@@ -20,7 +20,7 @@ base_setup() {
   run $SUDO apt update
   run $SUDO apt upgrade -y
   run $SUDO apt install -y wget curl screen sudo rsync p7zip-full htop chromium \
-    libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+    libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 default-mysql-client \
     libxss1 libxcomposite1 libxdamage1 libxrandr2 \
     libgbm1 libasound2 python3 python3-pip snapd pwgen
 
